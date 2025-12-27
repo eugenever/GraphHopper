@@ -1,0 +1,34 @@
+{
+  "priority": [
+    { "if": "true", "multiply_by": 1.0 },
+    { "if": "road_class == MOTORWAY", "multiply_by": 1.2 },
+    { "if": "road_class == TRUNK", "multiply_by": 1.15 },
+    { "if": "road_class == PRIMARY", "multiply_by": 1.1 },
+    { "if": "road_class == SECONDARY", "multiply_by": 1.05 },
+    { "if": "road_class == TERTIARY", "multiply_by": 1.0 },
+    { "if": "road_class == RESIDENTIAL", "multiply_by": 0.85 },
+    { "if": "road_class == LIVING_STREET", "multiply_by": 0.7 },
+    { "if": "road_class == SERVICE", "multiply_by": 0.75 },
+    { "if": "road_class == UNCLASSIFIED", "multiply_by": 0.8 },
+    
+    { "if": "road_class == FOOTWAY", "multiply_by": 0 },
+    { "if": "road_class == CYCLEWAY", "multiply_by": 0 },
+
+    { "if": "surface == UNPAVED", "multiply_by": 0.7 },
+    { "if": "surface == GRAVEL", "multiply_by": 0.6 },
+    { "if": "surface == DIRT", "multiply_by": 0.6 }
+  ],
+  "speed": [
+    { "if": "true", "limit_to": 100 },
+    { "if": "road_class == MOTORWAY", "limit_to": 80 },
+    { "if": "road_class == TRUNK", "limit_to": 70 },
+    { "if": "road_class == PRIMARY", "limit_to": 60 },
+    { "if": "road_class == SECONDARY", "limit_to": 50 },
+    { "if": "road_class == TERTIARY", "limit_to": 45 },
+    { "if": "road_class == RESIDENTIAL", "limit_to": 35 },
+    { "if": "road_class == LIVING_STREET", "limit_to": 25 },
+    { "if": "road_class == SERVICE", "limit_to": 30 },
+    { "if": "road_class == UNCLASSIFIED", "limit_to": 40 }
+  ],
+  "distance_influence": 70
+}

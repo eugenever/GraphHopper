@@ -1,0 +1,82 @@
+graphhopper:
+  # OSM data file for Moscow
+  datareader.file: ./data/spt.pbf
+  custom_models.directory: ./profiles
+  graph.encoded_values: road_class, max_speed, road_environment, footway, surface, foot_access
+  import.osm.ignored_highways:
+  # Location where GraphHopper will store the processed graph data
+  graph.location: ./graph-cache
+  
+  # Vehicle profiles with multiple custom models for user choice
+  profiles:
+    # Balanced routing - good default for most users
+    - name: car
+      profile: car
+      custom_model_files: ['car_balanced.json']
+    
+    # Walking profile for pedestrian navigation
+    - name: foot
+      profile: foot
+      custom_model_files : ['foot_balanced.json']
+    
+    # Cycling profile
+    - name: bike
+      profile: bike
+      custom_model_files : ['bike_balanced.json']
+
+  # Enable Contraction Hierarchies for faster queries
+  profiles_ch:
+    - profile: car
+    - profile: bike
+    - profile: foot
+  # Enable Landmarks algorithm for flexible queries
+  profiles_lm:
+    - profile: car
+    - profile: bike
+    - profile: foot  
+    
+  # Memory settings for local machine
+  graph.dataaccess.default_type: RAM_STORE
+
+# Simple server configuration for local development
+server:
+  request_log:
+      appenders: []
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: localhost  # Only accessible locally
+  admin_connectors:  
+    - type: http
+      port: 8990
+      bind_host: localhost
+
+  
+# Simple logging for development
+logging:
+  level: INFO
+  appenders:
+    - type: file
+      time_zone: UTC
+      current_log_filename: logs/graphhopper.log
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+      archive: true
+      archived_log_filename_pattern: ./logs/graphhopper-%d.log.gz
+      archived_file_count: 30
+      never_block: true
+    - type: console
+      time_zone: UTC
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  loggers:
+    "c.g.resources.MapMatchingResource": ERROR
+    "com.graphhopper": ERROR
+    "com.graphhopper.osm_warnings":
+      level: INFO
+      additive: false
+      appenders:
+        - type: file
+          currentLogFilename: logs/osm_warnings.log
+          archivedLogFilenamePattern: ./logs/example-%d.log.gz
+          archivedFileCount: 5
+          timeZone: UTC
+          logFormat: '[%level] %msg%n'
